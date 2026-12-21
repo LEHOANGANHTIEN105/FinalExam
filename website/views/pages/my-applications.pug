@@ -1,0 +1,138 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+
+  body.my-applications-page
+    header.home-header
+      .home-nav.page-container
+        a.home-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        nav.home-nav-links
+          a(href="/") Trang chủ
+          a(href="/jobs") Việc làm
+          a.active(href="/applications/my-applications") Hồ sơ của tôi
+          a(href="/interviews") Lịch phỏng vấn
+          a(href="/notifications") Thông báo
+          a(href="/auth/logout") Đăng xuất
+
+    main.my-applications-main
+      .my-applications-container
+
+        section.applications-heading
+          .applications-heading-content
+            span.applications-eyebrow MY CAREER
+            h1 Hồ sơ ứng tuyển
+            p Theo dõi hành trình tìm việc và cập nhật trạng thái các hồ sơ của bạn.
+
+          a.applications-find-button(href="/jobs")
+            span Khám phá việc làm
+            span →
+
+        if error
+          .applications-error= error
+
+        .applications-overview
+          .overview-icon 📄
+          .overview-content
+            span Tổng số hồ sơ đã gửi
+            strong= applications.length
+            small Hồ sơ ứng tuyển của bạn
+
+          .overview-decoration ✦
+
+        if applications.length > 0
+          .applications-section-heading
+            div
+              span.section-eyebrow YOUR APPLICATIONS
+              h2 Danh sách hồ sơ
+              p Các công việc bạn đã gửi hồ sơ ứng tuyển.
+
+            span.applications-count= applications.length + ' hồ sơ'
+
+          .applications-list
+            each application in applications
+              article.my-application-card
+
+                .my-application-card-top
+                  .application-company-icon 💼
+
+                  .my-application-title
+                    span.application-card-label VỊ TRÍ ỨNG TUYỂN
+                    h3= application.jobId ? application.jobId.title : 'Tin tuyển dụng'
+                    if application.jobId && application.jobId.company
+                      p= application.jobId.company
+
+                  .application-status-wrap
+                    if application.status === 'accepted'
+                      span.status-badge.status-badge-accepted
+                        span.status-dot
+                        | Được chấp nhận
+                    else if application.status === 'rejected'
+                      span.status-badge.status-badge-rejected
+                        span.status-dot
+                        | Bị từ chối
+                    else
+                      span.status-badge.status-badge-pending
+                        span.status-dot
+                        | Đang chờ xét duyệt
+
+                .application-card-divider
+
+                .application-metadata
+                  if application.jobId && application.jobId.location
+                    .metadata-item
+                      span.metadata-icon 📍
+                      .metadata-content
+                        small Địa điểm
+                        strong= application.jobId.location
+
+                  .metadata-item
+                    span.metadata-icon 📅
+                    .metadata-content
+                      small Ngày ứng tuyển
+                      strong= application.createdAt ? new Date(application.createdAt).toLocaleDateString('vi-VN') : 'Chưa cập nhật'
+
+                if application.coverLetter
+                  .application-cover-letter
+                    .cover-letter-heading
+                      span ✉
+                      strong Thư giới thiệu
+
+                    p= application.coverLetter
+
+                .application-card-footer
+                  if application.jobId && application.jobId._id
+                    a.application-detail-link(href=`/jobs/${application.jobId._id}`)
+                      | Xem chi tiết công việc
+                      span →
+
+        else
+          .applications-empty-state
+            .empty-state-icon 📂
+            span.empty-state-label START YOUR JOURNEY
+            h2 Chưa có hồ sơ ứng tuyển
+            p Bạn chưa gửi hồ sơ ứng tuyển vào công việc nào. Hãy khám phá các cơ hội nghề nghiệp phù hợp nhé!
+
+            a.applications-find-button(href="/jobs")
+              span Khám phá việc làm
+              span →
+
+        .applications-bottom-actions
+          a.bottom-action-primary(href="/jobs") Tìm việc làm
+          a.bottom-action-secondary(href="/") Về trang chủ
+
+    footer.home-footer
+      .page-container.footer-content
+        a.home-logo.footer-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        .footer-bottom
+          span © 2026 Job Connect
+          span Kết nối cơ hội – Kiến tạo tương lai

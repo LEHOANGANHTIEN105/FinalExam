@@ -1,0 +1,137 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    meta(name="description" content="Khám phá các cơ hội việc làm tại Job Connect.")
+    title= title || "Việc làm - Job Connect"
+    link(rel="stylesheet" href="/css/style.css")
+
+  body.jobs-page
+    header.home-header
+      .home-nav.container
+        a.home-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        nav.home-nav-links
+          a(href="/") Trang chủ
+          a.active(href="/jobs") Việc làm
+          if user
+            a(href="/applications/my-applications") Hồ sơ của tôi
+            a(href="/auth/logout") Đăng xuất
+          else
+            a(href="/auth/login") Đăng nhập
+            a.nav-register(href="/auth/register") Tạo tài khoản
+
+    main.jobs-main
+      section.jobs-hero
+        .container
+          span.section-eyebrow CƠ HỘI NGHỀ NGHIỆP
+          h1 
+            | Khám phá công việc 
+            span phù hợp với bạn
+          p.jobs-hero-description
+            | Tìm kiếm cơ hội mới, phát triển năng lực và bắt đầu hành trình nghề nghiệp của bạn cùng Job Connect.
+
+          .jobs-search-panel
+            form.jobs-search-form(method="GET" action="/jobs")
+              .search-field
+                label(for="keyword") Từ khóa
+                .search-input-wrap
+                  span.search-field-icon 🔎
+                  input#keyword(
+                    type="text"
+                    name="keyword"
+                    placeholder="Tên công việc hoặc công ty..."
+                    value=filters.keyword || ''
+                  )
+
+              .search-field
+                label(for="location") Địa điểm
+                .search-input-wrap
+                  span.search-field-icon 📍
+                  input#location(
+                    type="text"
+                    name="location"
+                    placeholder="Bạn muốn làm việc ở đâu?"
+                    value=filters.location || ''
+                  )
+
+              .search-field
+                label(for="categoryId") Ngành nghề
+                .search-input-wrap
+                  span.search-field-icon ▦
+                  select#categoryId(name="categoryId")
+                    option(value="") Tất cả danh mục
+                    each category in categories
+                      option(
+                        value=category._id
+                        selected=filters.categoryId === String(category._id)
+                      )= category.name
+
+              button.jobs-search-button(type="submit")
+                span 🔎
+                | Tìm việc
+
+      section.jobs-results-section.container
+        .jobs-results-heading
+          div
+            span.section-eyebrow DANH SÁCH CƠ HỘI
+            h2 Việc làm dành cho bạn
+            p.jobs-results-subtitle Khám phá và lựa chọn công việc phù hợp với định hướng của bạn.
+
+          a.jobs-reset-link(href="/jobs") Xóa bộ lọc ↗
+
+        if error
+          .jobs-alert= error
+
+        if jobs && jobs.length
+          .job-grid.jobs-premium-grid
+            each job in jobs
+              article.job-card.premium-job-card
+                .premium-job-top
+                  .company-avatar JC
+                  span.job-status Đang tuyển
+
+                if job.categoryId && job.categoryId.name
+                  span.premium-job-category= job.categoryId.name
+                else
+                  span.premium-job-category Việc làm
+
+                h2.premium-job-title= job.title
+                h3.premium-job-company= job.company
+
+                .premium-job-details
+                  p
+                    span.detail-icon 📍
+                    span= job.location
+                  p
+                    span.detail-icon 💰
+                    span
+                      | #{Number(job.salaryMin || 0).toLocaleString('vi-VN')}
+                      |  – #{Number(job.salaryMax || 0).toLocaleString('vi-VN')} VNĐ
+
+                .premium-job-footer
+                  span.job-footer-label Cơ hội nghề nghiệp
+                  a.job-detail-link(href='/jobs/' + job._id)
+                    | Xem chi tiết
+                    span →
+
+        else
+          .jobs-empty-state
+            .empty-search-icon 🔎
+            h2 Chưa tìm thấy việc làm phù hợp
+            p Hãy thử thay đổi từ khóa, địa điểm hoặc danh mục để tìm thêm cơ hội.
+            a.btn-primary(href="/jobs") Xem tất cả việc làm
+
+    footer.home-footer
+      .container.footer-content
+        div
+          a.home-logo.footer-logo(href="/")
+            span.logo-mark JC
+            span.logo-name Job Connect
+          p Nền tảng kết nối ứng viên và nhà tuyển dụng.
+        .footer-bottom
+          span © 2026 Job Connect.
+          span Kết nối cơ hội – Kiến tạo tương lai.

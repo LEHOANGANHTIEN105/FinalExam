@@ -1,0 +1,364 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    style.
+      :root {
+        --primary: #672D3F;
+        --primary-dark: #4E2030;
+        --rose: #9D5365;
+        --blush: #F4E9EC;
+        --cream: #FFFAF8;
+        --background: #F8F3F2;
+        --text: #33252A;
+        --muted: #806D73;
+        --border: #E8D9DD;
+        --success: #287A55;
+        --warning: #A66A20;
+        --danger: #A12E35;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--background);
+        color: var(--text);
+      }
+
+      a { text-decoration: none; }
+
+      .navbar {
+        background: white;
+        border-bottom: 1px solid var(--border);
+        padding: 17px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        color: var(--primary);
+        font-size: 23px;
+        font-weight: 800;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .nav-links a:hover { color: var(--primary); }
+
+      .container {
+        width: 90%;
+        max-width: 1150px;
+        margin: 35px auto;
+      }
+
+      .hero {
+        background: linear-gradient(120deg, #672D3F, #925267);
+        color: white;
+        border-radius: 18px;
+        padding: 30px;
+        margin-bottom: 25px;
+      }
+
+      .hero-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 2px;
+        font-weight: bold;
+        opacity: .8;
+      }
+
+      .hero h1 {
+        margin: 12px 0;
+        font-size: 29px;
+      }
+
+      .hero p {
+        margin: 0;
+        opacity: .9;
+        line-height: 1.6;
+      }
+
+      .hero .btn {
+        background: white;
+        color: var(--primary);
+        white-space: nowrap;
+      }
+
+      .summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin: 25px 0 18px;
+      }
+
+      .summary h2 {
+        font-size: 20px;
+        margin: 0;
+      }
+
+      .count {
+        background: var(--blush);
+        color: var(--primary);
+        padding: 9px 15px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: bold;
+      }
+
+      .job-list {
+        display: grid;
+        gap: 17px;
+      }
+
+      .job-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 23px;
+        box-shadow: 0 4px 15px rgba(60, 30, 40, .04);
+      }
+
+      .job-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .job-card h3 {
+        color: var(--primary);
+        font-size: 19px;
+        margin: 0 0 10px;
+      }
+
+      .company {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .job-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+        color: var(--muted);
+        font-size: 13px;
+        margin: 18px 0;
+      }
+
+      .status {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: bold;
+        height: fit-content;
+      }
+
+      .published {
+        background: #E6F4EC;
+        color: var(--success);
+      }
+
+      .draft {
+        background: #FFF2DF;
+        color: var(--warning);
+      }
+
+      .closed {
+        background: #F1E9EB;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        border-top: 1px solid var(--border);
+        padding-top: 17px;
+      }
+
+      .actions form { margin: 0; }
+
+      .btn {
+        display: inline-block;
+        border: 0;
+        cursor: pointer;
+        padding: 10px 15px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: bold;
+        font-family: Arial, sans-serif;
+      }
+
+      .btn-primary {
+        color: white;
+        background: var(--primary);
+      }
+
+      .btn-primary:hover { background: var(--primary-dark); }
+
+      .btn-light {
+        color: var(--primary);
+        background: var(--blush);
+      }
+
+      .btn-success {
+        color: white;
+        background: var(--success);
+      }
+
+      .btn-warning {
+        color: white;
+        background: var(--warning);
+      }
+
+      .btn-danger {
+        color: white;
+        background: var(--danger);
+      }
+
+      .empty {
+        background: white;
+        border: 1px dashed var(--border);
+        border-radius: 15px;
+        text-align: center;
+        padding: 45px 20px;
+        color: var(--muted);
+      }
+
+      .empty h3 { color: var(--primary); }
+
+      .error {
+        background: #FCE8E8;
+        color: #A12E35;
+        padding: 14px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          width: 92%;
+          margin-top: 22px;
+        }
+
+        .hero { padding: 23px; }
+        .hero h1 { font-size: 24px; }
+        .job-card { padding: 18px; }
+        .actions .btn { text-align: center; }
+      }
+
+  body
+    header.navbar
+      a.brand(href="/") JC Job Connect
+      nav.nav-links
+        a(href="/") Trang chủ
+        a(href="/jobs") Việc làm
+        a(href="/dashboard") Dashboard
+        a(href="/notifications") Thông báo
+        a(href="/auth/logout") Đăng xuất
+
+    main.container
+      section.hero
+        div.hero-content
+          div
+            div.eyebrow RECRUITMENT MANAGEMENT
+            h1 Tin tuyển dụng của tôi
+            p Theo dõi tin tuyển dụng và quản lý hồ sơ ứng viên theo từng vị trí.
+          a.btn(href="/jobs/create") + Tạo tin tuyển dụng
+
+      if error
+        div.error= error
+
+      section.summary
+        h2 Danh sách tin tuyển dụng
+        span.count Tổng cộng #{jobs.length} tin
+
+      if jobs && jobs.length
+        div.job-list
+          each job in jobs
+            article.job-card
+              div.job-top
+                div
+                  h3= job.title
+                  div.company= job.company
+                if job.status === 'published'
+                  span.status.published Đang hiển thị
+                else if job.status === 'draft'
+                  span.status.draft Bản nháp
+                else if job.status === 'closed'
+                  span.status.closed Đã đóng
+                else
+                  span.status.closed= job.status || 'Chưa xác định'
+
+              div.job-info
+                span Địa điểm: #{job.location || 'Chưa cập nhật'}
+                span Hình thức: #{job.employmentType || 'Chưa cập nhật'}
+                span Lương: #{job.salaryMin || 0} - #{job.salaryMax || 0}
+
+              div.actions
+                a.btn.btn-light(href=`/jobs/${job._id}/edit`) Chỉnh sửa
+
+                if job.status === 'published'
+                  a.btn.btn-primary(href=`/applications/job/${job._id}`) Xem hồ sơ ứng tuyển
+
+                  form(method="POST" action=`/jobs/${job._id}/status`)
+                    input(type="hidden" name="status" value="closed")
+                    button.btn.btn-warning(type="submit") Đóng tin
+
+                else if job.status === 'draft'
+                  form(method="POST" action=`/jobs/${job._id}/status`)
+                    input(type="hidden" name="status" value="published")
+                    button.btn.btn-success(type="submit") Đăng tin
+
+                else if job.status === 'closed'
+                  form(method="POST" action=`/jobs/${job._id}/status`)
+                    input(type="hidden" name="status" value="published")
+                    button.btn.btn-success(type="submit") Mở lại tin
+
+                form(method="POST" action=`/jobs/${job._id}/delete` onsubmit="return confirm('Bạn có chắc chắn muốn xóa tin tuyển dụng này?')")
+                  button.btn.btn-danger(type="submit") Xóa tin
+
+      else
+        div.empty
+          h3 Chưa có tin tuyển dụng
+          p Hãy tạo tin tuyển dụng đầu tiên để bắt đầu tìm kiếm ứng viên.
+          a.btn.btn-primary(href="/jobs/create") + Tạo tin tuyển dụng
+
+    footer
+      | © 2026 Job Connect. Kết nối nhân tài và cơ hội nghề nghiệp.

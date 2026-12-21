@@ -1,0 +1,125 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+
+  body.notifications-page
+    header.home-header
+      .home-nav.page-container
+        a.home-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        nav.home-nav-links
+          a(href="/") Trang chủ
+          a(href="/jobs") Việc làm
+          if user && (user.role === 'recruiter' || user.role === 'admin')
+            a(href="/dashboard") Dashboard
+          a.active(href="/notifications") Thông báo
+          a(href="/auth/logout") Đăng xuất
+
+    main.notifications-main
+      .notifications-container
+
+        section.notifications-heading
+          .notifications-heading-content
+            span.notifications-eyebrow JOB CONNECT UPDATES
+            h1 Trung tâm thông báo
+            p Theo dõi những cập nhật mới nhất về hồ sơ ứng tuyển và lịch phỏng vấn của bạn.
+
+          .notifications-heading-icon 🔔
+
+        if error
+          .notifications-error= error
+
+        .notifications-overview
+          .notifications-overview-icon 🔔
+          .notifications-overview-content
+            span Thông báo chưa đọc
+            strong= unreadCount || 0
+            small Cập nhật hoạt động trong tài khoản của bạn
+
+          .notifications-overview-decoration ✦
+
+        .notifications-toolbar
+          .notifications-toolbar-title
+            span.notifications-section-label YOUR NOTIFICATIONS
+            h2 Danh sách thông báo
+            p Những thông tin mới nhất dành cho bạn.
+
+          if notifications && notifications.length
+            form(method="POST" action="/notifications/read-all")
+              button.notifications-read-all(type="submit")
+                span ✓
+                | Đánh dấu tất cả đã đọc
+
+        if notifications && notifications.length
+          .notifications-list
+            each notification in notifications
+              article.notification-premium-card(class=notification.isRead ? 'is-read' : 'is-unread')
+
+                .notification-type-icon
+                  if notification.type === 'interview'
+                    span 📅
+                  else if notification.type === 'application'
+                    span 📄
+                  else
+                    span 🔔
+
+                .notification-main-content
+                  .notification-title-row
+                    h3= notification.title
+
+                    if !notification.isRead
+                      span.notification-new-badge
+                        span.notification-new-dot
+                        | Mới
+
+                    else
+                      span.notification-read-label Đã đọc
+
+                  p.notification-message= notification.message
+
+                  if notification.createdAt
+                    .notification-time
+                      span 🕒
+                      span= new Date(notification.createdAt).toLocaleString('vi-VN')
+
+                  .notification-actions
+                    if !notification.isRead
+                      form(method="POST" action="/notifications/" + notification._id + "/read")
+                        button.notification-action-read(type="submit")
+                          span ✓
+                          | Đánh dấu đã đọc
+
+                    form(method="POST" action="/notifications/" + notification._id + "/delete" onsubmit="return confirm('Bạn có chắc muốn xóa thông báo này?')")
+                      button.notification-action-delete(type="submit")
+                        span ×
+                        | Xóa thông báo
+
+        else
+          .notifications-empty-state
+            .notifications-empty-icon 🔔
+            span.notifications-empty-eyebrow ALL CAUGHT UP
+            h2 Bạn chưa có thông báo
+            p Những cập nhật về hồ sơ ứng tuyển và lịch phỏng vấn sẽ xuất hiện tại đây.
+            a.notifications-empty-button(href="/jobs")
+              span Khám phá việc làm
+              span →
+
+        .notifications-bottom
+          a.notifications-back-link(href="/")
+            | ← Quay lại trang chủ
+
+    footer.home-footer
+      .page-container.footer-content
+        a.home-logo.footer-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        .footer-bottom
+          span © 2026 Job Connect
+          span Kết nối cơ hội – Kiến tạo tương lai

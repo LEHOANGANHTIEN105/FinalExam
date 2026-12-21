@@ -1,0 +1,127 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+
+  body.job-detail-page
+    header.home-header
+      .home-nav.page-container
+        a.home-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        nav.home-nav-links
+          a(href="/") Trang chủ
+          a(href="/jobs" class="active") Việc làm
+
+          if user
+            if user.role === 'candidate'
+              a(href="/applications/my-applications") Hồ sơ của tôi
+            a(href="/auth/logout") Đăng xuất
+          else
+            a(href="/auth/login") Đăng nhập
+            a.nav-register(href="/auth/register") Đăng ký
+
+    main.job-detail-main
+      .job-detail-container
+
+        a.detail-back-link(href="/jobs")
+          | ← Quay lại danh sách việc làm
+
+        if error
+          .detail-error
+            span.detail-error-icon ⚠️
+            h2 Không thể tải thông tin công việc
+            p= error
+            a.btn-primary(href="/jobs") Quay lại danh sách
+
+        else if job
+          .detail-layout
+
+            article.detail-main-card
+              .detail-heading
+                .detail-company-avatar JC
+
+                .detail-heading-content
+                  span.detail-eyebrow THÔNG TIN TUYỂN DỤNG
+                  h1= job.title
+                  h2= job.company
+
+                span.detail-category
+                  = job.categoryId && job.categoryId.name ? job.categoryId.name : 'Việc làm'
+
+              .detail-divider
+
+              .detail-section
+                .detail-section-heading
+                  span.detail-section-icon 📋
+                  h3 Mô tả công việc
+
+                p.detail-description= job.description || 'Chưa có mô tả cho công việc này.'
+
+            aside.detail-sidebar
+              .detail-summary-card
+                span.sidebar-eyebrow CƠ HỘI NGHỀ NGHIỆP
+                h2 Thông tin công việc
+
+                .detail-summary-item
+                  span.summary-item-icon 📍
+                  .summary-item-content
+                    small Địa điểm làm việc
+                    strong= job.location || 'Chưa cập nhật'
+
+                .detail-summary-item
+                  span.summary-item-icon 💰
+                  .summary-item-content
+                    small Mức lương
+                    strong
+                      | #{Number(job.salaryMin || 0).toLocaleString('vi-VN')} - #{Number(job.salaryMax || 0).toLocaleString('vi-VN')} VNĐ
+
+                .detail-summary-item
+                  span.summary-item-icon 💼
+                  .summary-item-content
+                    small Hình thức làm việc
+                    strong= job.employmentType || 'Chưa cập nhật'
+
+                .detail-sidebar-divider
+
+                if user && user.role === 'candidate'
+                  a.detail-apply-button(href='/applications/apply/' + job._id)
+                    | Ứng tuyển ngay
+                    span →
+                  p.sidebar-note Hãy chuẩn bị hồ sơ để ứng tuyển công việc này.
+
+                else if !user
+                  a.detail-apply-button(href='/auth/login')
+                    | Đăng nhập để ứng tuyển
+                    span →
+                  p.sidebar-note Đăng nhập tài khoản ứng viên để tiếp tục.
+
+                else
+                  p.sidebar-note Tài khoản hiện tại không có quyền ứng tuyển.
+
+              .detail-help-card
+                span.help-icon ✨
+                h3 Sẵn sàng cho cơ hội mới?
+                p Khám phá thêm những công việc phù hợp với định hướng nghề nghiệp của bạn.
+                a(href="/jobs") Khám phá việc làm →
+
+        else
+          .detail-error
+            span.detail-error-icon 🔍
+            h2 Không tìm thấy công việc
+            p Công việc có thể đã bị xóa hoặc không còn khả dụng.
+            a.btn-primary(href="/jobs") Quay lại danh sách
+
+    footer.home-footer
+      .page-container.footer-content
+        a.home-logo.footer-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        .footer-bottom
+          span © 2026 Job Connect
+          span Kết nối cơ hội – Kiến tạo tương lai

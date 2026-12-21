@@ -1,0 +1,113 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    meta(name="description" content="Job Connect - Nền tảng kết nối ứng viên và nhà tuyển dụng.")
+    title= title || "Job Connect - Kết nối tuyển dụng"
+    link(rel="stylesheet" href="/css/style.css")
+
+  body.home-page
+    header.home-header
+      .home-nav.container
+        a.home-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        nav.home-nav-links
+          a.active(href="/") Trang chủ
+          a(href="/jobs") Việc làm
+          if user
+            a(href="/dashboard") Dashboard
+            a(href="/auth/logout") Đăng xuất
+          else
+            a(href="/auth/login") Đăng nhập
+            a.nav-register(href="/auth/register") Tạo tài khoản
+
+    main
+      section.hero-section
+        .hero-container.container
+          .hero-content
+            span.hero-eyebrow NỀN TẢNG KẾT NỐI TUYỂN DỤNG
+            h1
+              | Mở ra cơ hội,
+              br
+              span chạm đến tương lai.
+            p.hero-description
+              | Job Connect giúp ứng viên tìm kiếm công việc phù hợp
+              | và nhà tuyển dụng kết nối với những nhân tài tiềm năng.
+            .hero-actions
+              a.btn-primary(href="/jobs") Khám phá việc làm
+              if user
+                a.btn-outline(href="/dashboard") Đến Dashboard
+              else
+                a.btn-outline(href="/auth/register") Tham gia ngay
+
+            .hero-note
+              span.hero-note-icon ✦
+              span Kết nối cơ hội nghề nghiệp theo cách đơn giản hơn.
+
+          .hero-visual
+            .visual-decoration.decor-one
+            .visual-decoration.decor-two
+            .hero-card.main-visual-card
+              .visual-card-top
+                span.visual-label CƠ HỘI NGHỀ NGHIỆP
+                span.visual-status Đang tuyển
+              .visual-icon 💼
+              h3 Bắt đầu hành trình mới
+              p Tìm kiếm công việc phù hợp với năng lực và mục tiêu của bạn.
+              .visual-divider
+              .visual-card-bottom
+                span Khám phá việc làm
+                span.visual-arrow →
+            .floating-card
+              span.floating-icon ✨
+              div
+                strong Cơ hội mới
+                small Sẵn sàng cho bạn khám phá
+
+      section.home-intro
+        .container
+          .intro-heading
+            span.section-eyebrow VỀ JOB CONNECT
+            h2 Kết nối đúng người, đúng cơ hội
+            p
+              | Một nền tảng hỗ trợ quá trình tuyển dụng trở nên thuận tiện,
+              | minh bạch và hiệu quả hơn.
+
+          .feature-grid
+            article.feature-card
+              .feature-icon.icon-rose 🔎
+              h3 Tìm việc dễ dàng
+              p Khám phá các cơ hội nghề nghiệp và tìm công việc phù hợp với định hướng của bạn.
+
+            article.feature-card
+              .feature-icon.icon-cream 📄
+              h3 Quản lý ứng tuyển
+              p Theo dõi hồ sơ ứng tuyển và cập nhật trạng thái trong quá trình tuyển dụng.
+
+            article.feature-card
+              .feature-icon.icon-pink 🤝
+              h3 Kết nối tuyển dụng
+              p Hỗ trợ nhà tuyển dụng quản lý tin tuyển dụng và tiếp cận ứng viên tiềm năng.
+
+      section.home-cta
+        .container
+          .cta-panel
+            .cta-content
+              span.section-eyebrow CTA
+              h2 Sẵn sàng cho cơ hội tiếp theo?
+              p Bắt đầu hành trình nghề nghiệp của bạn cùng Job Connect ngay hôm nay.
+            a.btn-light(href="/jobs") Tìm việc ngay
+          
+    footer.home-footer
+      .container.footer-content
+        div
+          a.home-logo.footer-logo(href="/")
+            span.logo-mark JC
+            span.logo-name Job Connect
+          p Nền tảng kết nối ứng viên và nhà tuyển dụng.
+        .footer-bottom
+          span © 2026 Job Connect.
+          span Kết nối cơ hội – Kiến tạo tương lai.

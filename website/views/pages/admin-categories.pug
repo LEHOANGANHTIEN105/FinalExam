@@ -1,0 +1,261 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+    style.
+      :root {
+        --primary: #672D3F;
+        --rose: #9D5365;
+        --background: #F8F3F2;
+        --border: #E8D9DD;
+        --text: #33252A;
+        --muted: #806D73;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+      }
+      .home-header {
+        background: white;
+        border-bottom: 1px solid var(--border);
+        padding: 18px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      .brand {
+        color: var(--primary);
+        font-size: 23px;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .nav-links a {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .nav-links a:hover { color: var(--rose); }
+      .admin-content {
+        max-width: 1150px;
+        margin: 35px auto;
+        padding: 0 20px;
+      }
+      .heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+      h1 { color: var(--primary); margin: 0 0 8px; }
+      .muted { color: var(--muted); font-size: 14px; }
+      .panel {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 22px;
+      }
+      .panel h2 {
+        color: var(--primary);
+        font-size: 18px;
+        margin: 0 0 18px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .field { display: flex; flex-direction: column; gap: 7px; }
+      .field.full { grid-column: 1 / -1; }
+      label { font-size: 14px; font-weight: bold; }
+      input, textarea, select {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        font: inherit;
+        background: white;
+      }
+      textarea { min-height: 75px; resize: vertical; }
+      input:focus, textarea:focus, select:focus {
+        outline: 2px solid #E8C9D2;
+        border-color: var(--rose);
+      }
+      .btn {
+        display: inline-block;
+        border: 0;
+        border-radius: 7px;
+        padding: 10px 15px;
+        cursor: pointer;
+        font-weight: bold;
+        text-decoration: none;
+        font-size: 13px;
+      }
+      .btn-primary { background: var(--primary); color: white; }
+      .btn-primary:hover { background: var(--rose); }
+      .btn-edit { background: #F4E9EC; color: var(--primary); }
+      .btn-delete { background: #FCEAEA; color: #A52B36; }
+      .btn-light { background: #F2EEEE; color: var(--text); }
+      .alert {
+        padding: 13px 16px;
+        border-radius: 8px;
+        margin-bottom: 18px;
+        font-size: 14px;
+      }
+      .success { background: #E8F5EC; color: #24643B; }
+      .error { background: #FCEAEA; color: #A52B36; }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; min-width: 650px; }
+      th, td {
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        font-size: 14px;
+      }
+      th { color: var(--primary); background: #FCF8F8; }
+      .status {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+      .active { background: #E8F5EC; color: #24643B; }
+      .inactive { background: #F2EEEE; color: #806D73; }
+      .actions { display: flex; gap: 7px; flex-wrap: wrap; }
+      .empty { text-align: center; color: var(--muted); padding: 30px; }
+      .edit-form {
+        display: none;
+        background: #FCF8F8;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 12px;
+      }
+      .edit-form.open { display: block; }
+      footer {
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media(max-width: 650px) {
+        .form-grid { grid-template-columns: 1fr; }
+        .field.full { grid-column: auto; }
+        .admin-content { margin-top: 22px; }
+      }
+  body.admin-page
+    header.home-header
+      a.brand(href="/admin") JC Job Connect
+      nav.nav-links
+        a(href="/admin") Tổng quan
+        a(href="/admin/users") Người dùng
+        a(href="/admin/jobs") Tin tuyển dụng
+        a(href="/admin/categories") Danh mục
+        a(href="/") Website
+        a(href="/auth/logout") Đăng xuất
+
+    main.admin-content
+      .heading
+        div
+          h1 Quản lý danh mục ngành nghề
+          p.muted Thêm, cập nhật và quản lý các lĩnh vực tuyển dụng.
+        span.muted Tổng số: #{categories.length} danh mục
+
+      if success
+        .alert.success= success
+      if error
+        .alert.error= error
+
+      section.panel
+        h2 Thêm danh mục mới
+        form(action="/admin/categories/create" method="POST")
+          .form-grid
+            .field
+              label(for="name") Tên danh mục *
+              input#name(type="text" name="name" placeholder="Ví dụ: Công nghệ thông tin" required maxlength="100")
+            .field
+              label(for="description") Mô tả
+              input#description(type="text" name="description" placeholder="Mô tả ngắn về ngành nghề")
+            .field.full
+              button.btn.btn-primary(type="submit") + Thêm danh mục
+
+      section.panel
+        h2 Danh sách danh mục
+        .field(style="margin-bottom:15px")
+          label(for="categorySearch") Tìm kiếm danh mục
+          input#categorySearch(type="search" placeholder="Nhập tên danh mục...")
+        .table-wrap
+          table
+            thead
+              tr
+                th STT
+                th Tên danh mục
+                th Mô tả
+                th Trạng thái
+                th Thao tác
+            tbody#categoryTable
+              if categories.length
+                each category, index in categories
+                  tr(data-search=(category.name + ' ' + (category.description || '')).toLowerCase())
+                    td= index + 1
+                    td
+                      strong= category.name
+                    td= category.description || 'Chưa có mô tả'
+                    td
+                      if category.status === 'active'
+                        span.status.active Hoạt động
+                      else
+                        span.status.inactive Ngừng hoạt động
+                    td
+                      .actions
+                        button.btn.btn-edit(type="button" onclick="toggleEdit('edit-" + category._id + "')") Sửa
+                        form(action="/admin/categories/" + category._id + "/delete" method="POST" onsubmit="return confirm('Bạn có chắc muốn xóa danh mục này?')")
+                          button.btn.btn-delete(type="submit") Xóa
+                      form.edit-form(id="edit-" + category._id action="/admin/categories/" + category._id + "/update" method="POST")
+                        .field
+                          label Tên danh mục
+                          input(type="text" name="name" value=category.name required)
+                        .field(style="margin-top:10px")
+                          label Mô tả
+                          textarea(name="description")= category.description
+                        .field(style="margin-top:10px")
+                          label Trạng thái
+                          select(name="status")
+                            option(value="active" selected=category.status === 'active') Hoạt động
+                            option(value="inactive" selected=category.status === 'inactive') Ngừng hoạt động
+                        .actions(style="margin-top:12px")
+                          button.btn.btn-primary(type="submit") Lưu thay đổi
+                          button.btn.btn-light(type="button" onclick="toggleEdit('edit-" + category._id + "')") Đóng
+              else
+                tr
+                  td.empty(colspan="5") Chưa có danh mục nào.
+
+    footer Job Connect © 2026 - Hệ thống kết nối tuyển dụng
+
+    script.
+      function toggleEdit(id) {
+        const form = document.getElementById(id);
+        if (form) form.classList.toggle('open');
+      }
+
+      document.getElementById('categorySearch').addEventListener('input', function() {
+        const keyword = this.value.trim().toLowerCase();
+        document.querySelectorAll('#categoryTable tr[data-search]').forEach(function(row) {
+          row.style.display = row.dataset.search.includes(keyword) ? '' : 'none';
+        });
+      });

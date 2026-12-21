@@ -1,0 +1,152 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css")
+
+  body.admin-page
+    header.home-header
+      a.home-logo(href="/admin")
+        span.logo-mark JC
+        span.logo-name Job Connect
+
+      nav.home-nav
+        a.active(href="/admin") Tổng quan
+        a(href="/") Website
+        a(href="/auth/logout") Đăng xuất
+
+    main.admin-main
+      section.admin-welcome
+        div
+          span.admin-eyebrow ADMINISTRATION
+          h1 Trung tâm quản trị
+          p Quản lý và theo dõi toàn bộ hoạt động của Job Connect.
+        div.admin-profile
+          i.fa-solid.fa-user-shield
+          div
+            strong= user.fullName
+            span Quản trị viên
+
+      if error
+        .admin-error
+          i.fa-solid.fa-circle-exclamation
+          span= error
+
+      section.admin-stats
+        .admin-stat-card
+          .admin-stat-icon.purple
+            i.fa-solid.fa-users
+          .admin-stat-info
+            span Tổng người dùng
+            strong= overview.totalUsers || 0
+            small Tất cả tài khoản
+
+        .admin-stat-card
+          .admin-stat-icon.blue
+            i.fa-solid.fa-user-graduate
+          .admin-stat-info
+            span Ứng viên
+            strong= overview.totalCandidates || 0
+            small Tài khoản ứng viên
+
+        .admin-stat-card
+          .admin-stat-icon.orange
+            i.fa-solid.fa-building
+          .admin-stat-info
+            span Nhà tuyển dụng
+            strong= overview.totalRecruiters || 0
+            small Tài khoản doanh nghiệp
+
+        .admin-stat-card
+          .admin-stat-icon.green
+            i.fa-solid.fa-user-check
+          .admin-stat-info
+            span Đang hoạt động
+            strong= overview.activeUsers || 0
+            small Tài khoản hoạt động
+
+        .admin-stat-card
+          .admin-stat-icon.red
+            i.fa-solid.fa-user-lock
+          .admin-stat-info
+            span Đã khóa
+            strong= overview.lockedUsers || 0
+            small Tài khoản bị khóa
+
+        .admin-stat-card
+          .admin-stat-icon.pink
+            i.fa-solid.fa-briefcase
+          .admin-stat-info
+            span Tổng việc làm
+            strong= overview.totalJobs || 0
+            small Tin tuyển dụng
+
+        .admin-stat-card
+          .admin-stat-icon.teal
+            i.fa-solid.fa-circle-check
+          .admin-stat-info
+            span Tin đã đăng
+            strong= overview.publishedJobs || 0
+            small Tin đang xuất bản
+
+        .admin-stat-card
+          .admin-stat-icon.gold
+            i.fa-solid.fa-file-lines
+          .admin-stat-info
+            span Hồ sơ ứng tuyển
+            strong= overview.totalApplications || 0
+            small Tổng lượt ứng tuyển
+
+        .admin-stat-card
+          .admin-stat-icon.indigo
+            i.fa-solid.fa-calendar-check
+          .admin-stat-info
+            span Phỏng vấn
+            strong= overview.totalInterviews || 0
+            small Tổng lịch phỏng vấn
+
+        .admin-stat-card
+          .admin-stat-icon.rose
+            i.fa-solid.fa-layer-group
+          .admin-stat-info
+            span Danh mục
+            strong= overview.totalCategories || 0
+            small Danh mục đang hoạt động
+
+      section.admin-quick-section
+        .admin-section-heading
+          div
+            span.admin-eyebrow SYSTEM MANAGEMENT
+            h2 Khu vực quản lý
+            p Các chức năng quản trị hệ thống.
+
+        .admin-quick-grid
+          a.admin-quick-card(href="/admin/users")
+            span.quick-icon
+              i.fa-solid.fa-users-gear
+            h3 Quản lý người dùng
+            p Theo dõi tài khoản và trạng thái hoạt động.
+            span.quick-link Xem chức năng
+              i.fa-solid.fa-arrow-right
+
+          a.admin-quick-card(href="/admin/jobs")
+            span.quick-icon
+              i.fa-solid.fa-briefcase
+            h3 Quản lý việc làm
+            p Theo dõi các tin tuyển dụng trên hệ thống.
+            span.quick-link Xem chức năng
+              i.fa-solid.fa-arrow-right
+
+          a.admin-quick-card(href="/admin/categories")
+            span.quick-icon
+              i.fa-solid.fa-layer-group
+            h3 Quản lý danh mục
+            p Theo dõi các nhóm ngành nghề.
+            span.quick-link Xem chức năng
+              i.fa-solid.fa-arrow-right
+
+    footer.site-footer
+      p © 2026 Job Connect. Hệ thống kết nối tuyển dụng.

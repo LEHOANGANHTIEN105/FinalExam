@@ -1,0 +1,181 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+
+  body.interviews-page
+    header.home-header
+      .home-nav.page-container
+        a.home-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        nav.home-nav-links
+          a(href="/") Trang chủ
+          a(href="/jobs") Việc làm
+          if user && (user.role === 'recruiter' || user.role === 'admin')
+            a(href="/dashboard") Dashboard
+          a(href="/notifications") Thông báo
+          a.active(href="/interviews") Lịch phỏng vấn
+          a(href="/auth/logout") Đăng xuất
+
+    main.interviews-main
+      .interviews-container
+
+        section.interviews-heading
+          .interviews-heading-content
+            span.interviews-eyebrow JOB CONNECT CAREER
+            h1 Lịch phỏng vấn
+            p Theo dõi và quản lý các buổi phỏng vấn của bạn.
+
+          if user && user.role === 'recruiter'
+            a.interviews-manage-button(
+              href="/applications/job/6b1fa176eb771d9a4ef0bd28"
+            )
+              span Quản lý hồ sơ ứng tuyển
+              span →
+
+        if error
+          .interviews-error= error
+
+        else if interviews && interviews.length
+          .interviews-overview
+            .interviews-overview-icon 📅
+            .interviews-overview-content
+              span Tổng số lịch phỏng vấn
+              strong= interviews.length
+              small Các lịch phỏng vấn trong tài khoản của bạn
+            .interviews-overview-decoration ✦
+
+          .interviews-section-heading
+            div
+              span.interviews-section-label YOUR SCHEDULE
+              h2 Danh sách phỏng vấn
+              p Thông tin chi tiết các buổi phỏng vấn.
+
+            span.interviews-count= interviews.length + ' lịch'
+
+          .interviews-list
+            each interview in interviews
+              article.interview-premium-card
+
+                .interview-premium-header
+                  .interview-date-icon 📅
+
+                  .interview-title-content
+                    span.interview-card-eyebrow INTERVIEW SCHEDULE
+                    h3 Buổi phỏng vấn
+                    p= new Date(interview.scheduledAt).toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })
+
+                  .interview-status-wrap
+                    if interview.status === 'scheduled'
+                      span.interview-status.status-scheduled
+                        span.status-dot
+                        | Chờ xác nhận
+                    else if interview.status === 'confirmed'
+                      span.interview-status.status-confirmed
+                        span.status-dot
+                        | Đã xác nhận
+                    else if interview.status === 'completed'
+                      span.interview-status.status-completed
+                        span.status-dot
+                        | Đã hoàn thành
+                    else if interview.status === 'cancelled'
+                      span.interview-status.status-cancelled
+                        span.status-dot
+                        | Đã hủy
+                    else
+                      span.interview-status.status-scheduled= interview.status
+
+                .interview-card-divider
+
+                .interview-details-grid
+                  .interview-detail-item
+                    span.interview-detail-icon 🕒
+                    .interview-detail-content
+                      small Thời gian
+                      strong= new Date(interview.scheduledAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+
+                  .interview-detail-item
+                    span.interview-detail-icon 👤
+                    .interview-detail-content
+                      small Ứng viên
+                      strong= interview.candidateId && interview.candidateId.fullName ? interview.candidateId.fullName : 'Chưa có thông tin'
+
+                  .interview-detail-item
+                    span.interview-detail-icon ✉
+                    .interview-detail-content
+                      small Email
+                      strong= interview.candidateId && interview.candidateId.email ? interview.candidateId.email : 'Chưa có'
+
+                  .interview-detail-item
+                    span.interview-detail-icon 📍
+                    .interview-detail-content
+                      small Địa điểm
+                      strong= interview.location || 'Chưa cập nhật'
+
+                if interview.meetingUrl
+                  .interview-meeting-box
+                    span.meeting-icon 🔗
+                    .meeting-content
+                      strong Phòng phỏng vấn trực tuyến
+                      small Nhấn vào liên kết để tham gia cuộc họp.
+                    a.meeting-link(href=interview.meetingUrl target="_blank" rel="noopener noreferrer")
+                      | Tham gia cuộc họp →
+
+                if interview.note
+                  .interview-note
+                    .interview-note-heading
+                      span ✎
+                      strong Ghi chú
+                    p= interview.note
+
+                if (user && user.role === 'candidate' && interview.status === 'scheduled') || (user && user.role === 'recruiter' && interview.status !== 'completed' && interview.status !== 'cancelled')
+                  .interview-card-divider
+
+                .interview-actions
+                  if user && user.role === 'candidate' && interview.status === 'scheduled'
+                    form(method="POST" action="/interviews/" + interview._id + "/confirm")
+                      button.interview-action-button.interview-confirm-button(type="submit")
+                        span ✓
+                        | Xác nhận tham gia
+
+                  if user && user.role === 'recruiter' && interview.status !== 'completed' && interview.status !== 'cancelled'
+                    form(method="POST" action="/interviews/" + interview._id + "/status")
+                      input(type="hidden" name="status" value="completed")
+                      button.interview-action-button.interview-complete-button(type="submit")
+                        span ✓
+                        | Hoàn thành
+
+                    form(method="POST" action="/interviews/" + interview._id + "/status" onsubmit="return confirm('Bạn có chắc muốn hủy lịch phỏng vấn?')")
+                      input(type="hidden" name="status" value="cancelled")
+                      button.interview-action-button.interview-cancel-button(type="submit")
+                        span ×
+                        | Hủy lịch
+
+        else
+          .interviews-empty-state
+            .interviews-empty-icon 📅
+            span.interviews-empty-eyebrow YOUR SCHEDULE
+            h2 Chưa có lịch phỏng vấn
+            p Các lịch phỏng vấn của bạn sẽ được hiển thị tại đây khi có lịch mới.
+            a.interviews-empty-button(href="/jobs")
+              span Khám phá việc làm
+              span →
+
+        .interviews-bottom
+          a.interviews-back-link(href="/")
+            | ← Quay lại trang chủ
+
+    footer.home-footer
+      .page-container.footer-content
+        a.home-logo.footer-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        .footer-bottom
+          span © 2026 Job Connect
+          span Kết nối cơ hội – Kiến tạo tương lai

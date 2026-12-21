@@ -1,0 +1,192 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    style.
+      :root {
+        --primary: #672D3F;
+        --primary-dark: #4E2030;
+        --blush: #F4E9EC;
+        --background: #F8F3F2;
+        --text: #33252A;
+        --muted: #806D73;
+        --border: #E8D9DD;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--background);
+        color: var(--text);
+      }
+      a { text-decoration: none; }
+      .navbar {
+        background: white;
+        border-bottom: 1px solid var(--border);
+        padding: 17px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .brand { color: var(--primary); font-size: 22px; font-weight: 800; }
+      .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+      .nav-links a { color: var(--muted); font-size: 14px; font-weight: 600; }
+      .container { width: 92%; max-width: 850px; margin: 35px auto; }
+      .hero {
+        background: linear-gradient(120deg, #672D3F, #925267);
+        color: white;
+        padding: 27px;
+        border-radius: 16px;
+        margin-bottom: 22px;
+      }
+      .hero h1 { margin: 10px 0; font-size: 27px; }
+      .hero p { margin: 0; line-height: 1.6; opacity: .9; }
+      .form-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 28px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .field { margin-bottom: 18px; }
+      .field.full { grid-column: 1 / -1; }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        font-size: 14px;
+        font-family: inherit;
+        background: #FFFAF8;
+        color: var(--text);
+      }
+      textarea { min-height: 160px; resize: vertical; line-height: 1.6; }
+      input:focus, select:focus, textarea:focus {
+        outline: 2px solid #C98D9B;
+        border-color: var(--primary);
+      }
+      .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+      .error {
+        background: #FCE8E8;
+        color: #A12E35;
+        padding: 13px;
+        border-radius: 9px;
+        margin-bottom: 18px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+        margin-top: 8px;
+      }
+      .btn {
+        display: inline-block;
+        border: 0;
+        padding: 12px 19px;
+        border-radius: 9px;
+        font-weight: bold;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .btn-primary { background: var(--primary); color: white; }
+      .btn-primary:hover { background: var(--primary-dark); }
+      .btn-light { background: var(--blush); color: var(--primary); }
+      footer { text-align: center; padding: 25px; color: var(--muted); font-size: 13px; }
+      @media(max-width: 600px) {
+        .form-grid { grid-template-columns: 1fr; }
+        .field.full { grid-column: auto; }
+        .form-card { padding: 19px; }
+      }
+  body
+    header.navbar
+      a.brand(href="/") JC Job Connect
+      nav.nav-links
+        a(href="/") Trang chủ
+        a(href="/jobs") Việc làm
+        a(href="/jobs/my-jobs") Tin của tôi
+        a(href="/dashboard") Dashboard
+        a(href="/auth/logout") Đăng xuất
+
+    main.container
+      section.hero
+        div(style="font-size:11px;letter-spacing:2px;font-weight:bold") RECRUITMENT MANAGEMENT
+        h1= job ? 'Chỉnh sửa tin tuyển dụng' : 'Tạo tin tuyển dụng mới'
+        p Cung cấp thông tin rõ ràng để ứng viên hiểu về vị trí tuyển dụng.
+
+      if error
+        div.error= error
+
+      form.form-card(method="POST", action=job ? '/jobs/' + job._id + '/edit' : '/jobs/create')
+        div.form-grid
+          div.field.full
+            label(for="title") Tên vị trí tuyển dụng *
+            input#title(type="text" name="title" required maxlength="150" value=job ? job.title : '' placeholder="Ví dụ: Nhân viên lập trình React Native")
+
+          div.field
+            label(for="company") Tên công ty *
+            input#company(type="text" name="company" required value=job ? job.company : '' placeholder="Tên công ty")
+
+          div.field
+            label(for="categoryId") Ngành nghề *
+            select#categoryId(name="categoryId" required)
+              option(value="") -- Chọn ngành nghề --
+              each category in categories
+                option(
+                  value=category._id
+                  selected=job && String(job.categoryId && job.categoryId._id ? job.categoryId._id : job.categoryId) === String(category._id)
+                )= category.name
+
+          div.field
+            label(for="location") Địa điểm *
+            input#location(type="text" name="location" required value=job ? job.location : '' placeholder="Ví dụ: Nha Trang, Khánh Hòa")
+
+          div.field
+            label(for="employmentType") Hình thức làm việc
+            select#employmentType(name="employmentType")
+              option(value="full-time" selected=!job || job.employmentType === 'full-time') Toàn thời gian
+              option(value="part-time" selected=job && job.employmentType === 'part-time') Bán thời gian
+              option(value="internship" selected=job && job.employmentType === 'internship') Thực tập
+              option(value="remote" selected=job && job.employmentType === 'remote') Làm việc từ xa
+
+          div.field
+            label(for="salaryMin") Lương tối thiểu (VNĐ)
+            input#salaryMin(type="number" name="salaryMin" min="0" value=job ? job.salaryMin : 0)
+
+          div.field
+            label(for="salaryMax") Lương tối đa (VNĐ)
+            input#salaryMax(type="number" name="salaryMax" min="0" value=job ? job.salaryMax : 0)
+
+          div.field.full
+            label(for="description") Mô tả công việc *
+            textarea#description(name="description" required placeholder="Mô tả công việc, yêu cầu ứng viên và quyền lợi...")= job ? job.description : ''
+            p.hint Vui lòng trình bày rõ công việc và yêu cầu tuyển dụng.
+
+          if job
+            div.field.full
+              label(for="status") Trạng thái tin
+              select#status(name="status")
+                option(value="draft" selected=job.status === 'draft') Bản nháp
+                option(value="published" selected=job.status === 'published') Đang hiển thị
+                option(value="closed" selected=job.status === 'closed') Đã đóng
+
+        div.actions
+          button.btn.btn-primary(type="submit")= job ? 'Lưu thay đổi' : 'Tạo tin tuyển dụng'
+          a.btn.btn-light(href="/jobs/my-jobs") Quay lại
+
+    footer © 2026 Job Connect. Kết nối nhân tài và cơ hội nghề nghiệp.

@@ -1,0 +1,433 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css")
+
+    style.
+      .admin-content {
+        max-width: 1200px;
+        margin: 35px auto;
+        padding: 0 22px 50px;
+      }
+
+      .admin-page-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .admin-page-heading h1 {
+        margin: 8px 0;
+        color: #672D3F;
+      }
+
+      .admin-back-link {
+        color: #672D3F;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .admin-filter-box {
+        background: #fff;
+        padding: 22px;
+        border: 1px solid #E8D9DD;
+        border-radius: 14px;
+        margin-bottom: 22px;
+      }
+
+      .admin-filter-form {
+        display: grid;
+        grid-template-columns: 2fr 1fr auto auto;
+        gap: 12px;
+        align-items: end;
+      }
+
+      .admin-filter-form label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+      }
+
+      .admin-filter-form input,
+      .admin-filter-form select {
+        width: 100%;
+        min-height: 43px;
+        padding: 9px 12px;
+        border: 1px solid #E8D9DD;
+        border-radius: 8px;
+        background: #FFFAF8;
+      }
+
+      .admin-btn {
+        min-height: 43px;
+        padding: 9px 16px;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+      }
+
+      .admin-btn-primary {
+        background: #672D3F;
+        color: white;
+      }
+
+      .admin-btn-light {
+        background: #F4E9EC;
+        color: #672D3F;
+      }
+
+      .admin-table-box {
+        background: white;
+        border: 1px solid #E8D9DD;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .admin-table-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid #E8D9DD;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .admin-table-header h2 {
+        margin: 0;
+        color: #672D3F;
+        font-size: 18px;
+      }
+
+      .admin-table-scroll {
+        overflow-x: auto;
+      }
+
+      .admin-jobs-table {
+        width: 100%;
+        min-width: 1050px;
+        table-layout: fixed;
+        border-collapse: collapse;
+      }
+
+      .admin-jobs-table th:nth-child(1),
+      .admin-jobs-table td:nth-child(1) {
+        width: 25%;
+      }
+
+      .admin-jobs-table th:nth-child(2),
+      .admin-jobs-table td:nth-child(2) {
+        width: 19%;
+      }
+
+      .admin-jobs-table th:nth-child(3),
+      .admin-jobs-table td:nth-child(3) {
+        width: 17%;
+      }
+
+      .admin-jobs-table th:nth-child(4),
+      .admin-jobs-table td:nth-child(4) {
+        width: 17%;
+      }
+
+      .admin-jobs-table th:nth-child(5),
+      .admin-jobs-table td:nth-child(5) {
+        width: 14%;
+      }
+
+      .admin-jobs-table th:nth-child(6),
+      .admin-jobs-table td:nth-child(6) {
+        width: 8%;
+      }
+
+      .admin-jobs-table th,
+      .admin-jobs-table td {
+        padding: 15px 16px;
+        text-align: left;
+        border-bottom: 1px solid #F0E6E8;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+
+      .admin-jobs-table th {
+        background: #F8F3F2;
+        color: #672D3F;
+        font-weight: 700;
+      }
+
+      .admin-jobs-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .job-title {
+        font-weight: 700;
+        color: #33252A;
+      }
+
+      .job-subtitle {
+        color: #806D73;
+        margin-top: 5px;
+        font-size: 13px;
+      }
+
+      .job-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        background: #F4E9EC;
+        color: #672D3F;
+        white-space: nowrap;
+      }
+
+      .job-published {
+        background: #E7F5EC;
+        color: #237044;
+      }
+
+      .job-draft {
+        background: #FFF3D9;
+        color: #916414;
+      }
+
+      .job-closed {
+        background: #FCEBEC;
+        color: #A33340;
+      }
+
+      .job-delete {
+        border: 0;
+        padding: 8px 11px;
+        border-radius: 7px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #A33340;
+        background: #FCEBEC;
+      }
+
+      .admin-alert {
+        padding: 13px 16px;
+        border-radius: 9px;
+        margin-bottom: 18px;
+      }
+
+      .admin-alert-success {
+        background: #E7F5EC;
+        color: #237044;
+      }
+
+      .admin-alert-error {
+        background: #FCEBEC;
+        color: #A33340;
+      }
+
+      .admin-empty {
+        text-align: center;
+        padding: 45px 15px;
+        color: #806D73;
+      }
+
+      .admin-pagination {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 20px;
+      }
+
+      .admin-pagination a,
+      .admin-pagination span {
+        min-width: 36px;
+        padding: 9px 12px;
+        text-align: center;
+        border-radius: 7px;
+        text-decoration: none;
+        background: #F4E9EC;
+        color: #672D3F;
+        font-weight: 600;
+      }
+
+      .admin-pagination .current {
+        background: #672D3F;
+        color: white;
+      }
+
+      @media(max-width: 760px) {
+        .admin-filter-form {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .filter-keyword {
+          grid-column: 1 / -1;
+        }
+
+        .admin-page-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media(max-width: 450px) {
+        .admin-filter-form {
+          grid-template-columns: 1fr;
+        }
+
+        .filter-keyword {
+          grid-column: auto;
+        }
+      }
+
+  body.admin-page
+    header.home-header
+      a.home-logo(href="/admin")
+        span.logo-mark JC
+        span.logo-name Job Connect
+
+      nav.home-nav
+        a(href="/admin") Tổng quan
+        a(href="/admin/users") Người dùng
+        a.active(href="/admin/jobs") Việc làm
+        a(href="/") Website
+        a(href="/auth/logout") Đăng xuất
+
+    main.admin-content
+      .admin-page-heading
+        div
+          span.admin-eyebrow SYSTEM MANAGEMENT
+          h1 Quản lý tin tuyển dụng
+          p Theo dõi, tìm kiếm và quản lý tất cả tin tuyển dụng trên hệ thống.
+        a.admin-back-link(href="/admin")
+          i.fa-solid.fa-arrow-left
+          |  Quay lại tổng quan
+
+      if success
+        .admin-alert.admin-alert-success
+          i.fa-solid.fa-circle-check
+          |  #{success}
+
+      if error
+        .admin-alert.admin-alert-error
+          i.fa-solid.fa-circle-exclamation
+          |  #{error}
+
+      section.admin-filter-box
+        form.admin-filter-form(method="GET" action="/admin/jobs")
+          .filter-keyword
+            label(for="keyword") Tìm kiếm
+            input#keyword(
+              type="text"
+              name="keyword"
+              placeholder="Tên công việc hoặc công ty..."
+              value=filters.keyword
+            )
+
+          div
+            label(for="status") Trạng thái
+            select#status(name="status")
+              option(value="" selected=(!filters.status)) Tất cả
+              option(value="draft" selected=(filters.status === 'draft')) Bản nháp
+              option(value="published" selected=(filters.status === 'published')) Đang hiển thị
+              option(value="closed" selected=(filters.status === 'closed')) Đã đóng
+
+          button.admin-btn.admin-btn-primary(type="submit")
+            i.fa-solid.fa-magnifying-glass
+            |  Tìm kiếm
+
+          a.admin-btn.admin-btn-light(href="/admin/jobs")
+            i.fa-solid.fa-rotate-left
+            |  Đặt lại
+
+      section.admin-table-box
+        .admin-table-header
+          h2
+            i.fa-solid.fa-briefcase
+            |  Danh sách tin tuyển dụng
+          span Tổng: #{pagination.total || 0} tin
+
+        .admin-table-scroll
+          table.admin-jobs-table
+            thead
+              tr
+                th Công việc
+                th Công ty
+                th Danh mục
+                th Địa điểm
+                th Trạng thái
+                th Thao tác
+
+            tbody
+              if jobs.length
+                each item in jobs
+                  tr
+                    td
+                      div.job-title= item.title
+                      div.job-subtitle
+                        | #{item.employmentType === 'full-time' ? 'Toàn thời gian' : item.employmentType === 'part-time' ? 'Bán thời gian' : item.employmentType === 'internship' ? 'Thực tập' : item.employmentType === 'remote' ? 'Làm việc từ xa' : 'Chưa cập nhật'}
+
+                    td= item.company || 'Chưa cập nhật'
+
+                    td= item.categoryId && item.categoryId.name ? item.categoryId.name : 'Chưa phân loại'
+
+                    td= item.location || 'Chưa cập nhật'
+
+                    td
+                      if item.status === 'published'
+                        span.job-badge.job-published Đang hiển thị
+                      else if item.status === 'closed'
+                        span.job-badge.job-closed Đã đóng
+                      else
+                        span.job-badge.job-draft Bản nháp
+
+                    td
+                      form(
+                        method="POST"
+                        action="/admin/jobs/" + item._id + "/delete"
+                        onsubmit="return confirm('Bạn có chắc chắn muốn xóa tin tuyển dụng này?');"
+                      )
+                        button.job-delete(type="submit")
+                          i.fa-solid.fa-trash
+                          |  Xóa
+
+              else
+                tr
+                  td(colspan="6")
+                    .admin-empty
+                      i.fa-solid.fa-briefcase(style="font-size:32px")
+                      p Không tìm thấy tin tuyển dụng phù hợp.
+
+        if pagination.totalPages > 1
+          .admin-pagination
+            if pagination.page > 1
+              a(
+                href="/admin/jobs?keyword=" + encodeURIComponent(filters.keyword) + "&status=" + filters.status + "&page=" + (pagination.page - 1)
+              ) ‹
+
+            - for (let page = 1; page <= pagination.totalPages; page++)
+              if page === pagination.page
+                span.current= page
+              else
+                a(
+                  href="/admin/jobs?keyword=" + encodeURIComponent(filters.keyword) + "&status=" + filters.status + "&page=" + page
+                )= page
+
+            if pagination.page < pagination.totalPages
+              a(
+                href="/admin/jobs?keyword=" + encodeURIComponent(filters.keyword) + "&status=" + filters.status + "&page=" + (pagination.page + 1)
+              ) ›
+
+    footer.site-footer
+      p © 2026 Job Connect. Hệ thống kết nối tuyển dụng.

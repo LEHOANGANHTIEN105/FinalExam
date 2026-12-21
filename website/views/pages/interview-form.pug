@@ -1,0 +1,70 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    header.navbar
+      a.logo(href="/") Job Connect
+      nav
+        a(href="/") Trang chủ
+        a(href="/jobs") Việc làm
+        a(href="/interviews") Lịch phỏng vấn
+        a(href="/auth/logout") Đăng xuất
+
+    main.page-container
+      .dashboard-heading
+        span.dashboard-label JOB CONNECT
+        h1 Tạo lịch phỏng vấn
+        p Nhập thông tin để lên lịch phỏng vấn ứng viên.
+
+      if error
+        .alert.error= error
+
+      form.application-form(method="POST" action="/interviews/create")
+        .form-group
+          label(for="applicationId") Mã hồ sơ ứng tuyển
+          input#applicationId(
+            type="text"
+            name="applicationId"
+            value=applicationId
+            required
+            placeholder="Nhập mã hồ sơ ứng tuyển"
+          )
+
+        .form-group
+          label(for="scheduledAt") Thời gian phỏng vấn
+          input#scheduledAt(
+            type="datetime-local"
+            name="scheduledAt"
+            required
+          )
+
+        .form-group
+          label(for="location") Địa điểm
+          input#location(
+            type="text"
+            name="location"
+            placeholder="Ví dụ: Văn phòng Job Connect Technology"
+          )
+
+        .form-group
+          label(for="meetingUrl") Liên kết cuộc họp
+          input#meetingUrl(
+            type="url"
+            name="meetingUrl"
+            placeholder="https://..."
+          )
+
+        .form-group
+          label(for="note") Ghi chú
+          textarea#note(
+            name="note"
+            rows="4"
+            placeholder="Nội dung cần chuẩn bị cho buổi phỏng vấn..."
+          )
+
+        button.btn.btn-primary(type="submit") Tạo lịch phỏng vấn
+        a.back-link(href="/interviews") ← Quay lại lịch phỏng vấn

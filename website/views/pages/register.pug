@@ -1,0 +1,35 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    main.auth-container
+      .auth-card
+        a.logo(href="/") Job Connect
+        h1 Tạo tài khoản
+        p.auth-description Tham gia Job Connect để kết nối cơ hội nghề nghiệp.
+
+        if error
+          .alert.error= error
+
+        if success
+          .alert.success= success
+
+        form(method="POST" action="/auth/register")
+          label(for="fullName") Họ và tên
+          input#fullName(type="text" name="fullName" placeholder="Nhập họ và tên" required)
+
+          label(for="email") Email
+          input#email(type="email" name="email" placeholder="Nhập email" required)
+
+          label(for="password") Mật khẩu
+          input#password(type="password" name="password" placeholder="Tối thiểu 8 ký tự" minlength="8" required)
+
+          button.btn-full(type="submit") Đăng ký
+
+        p.auth-footer
+          | Đã có tài khoản?
+          a(href="/auth/login") Đăng nhập

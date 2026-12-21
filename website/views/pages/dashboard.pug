@@ -1,0 +1,202 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+
+  body.dashboard-page
+    header.home-header
+      .home-nav.page-container
+        a.home-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        nav.home-nav-links
+          a(href="/") Trang chủ
+          a(href="/jobs") Việc làm
+          if user && user.role === 'admin'
+            a.active(href="/admin") Quản trị
+          else
+            a.active(href="/dashboard") Dashboard
+          a(href="/notifications") Thông báo
+          a(href="/auth/logout") Đăng xuất
+
+    main.dashboard-main
+      .dashboard-container
+
+        section.dashboard-welcome
+          .dashboard-welcome-content
+            if user && user.role === 'admin'
+              span.dashboard-eyebrow SYSTEM ADMINISTRATION
+              h1 Tổng quan hệ thống
+              p Theo dõi người dùng, tin tuyển dụng và hoạt động trên toàn hệ thống Job Connect.
+            else
+              span.dashboard-eyebrow RECRUITMENT MANAGEMENT
+              h1 Tổng quan tuyển dụng
+              p Theo dõi hiệu quả tuyển dụng và quản lý hồ sơ ứng viên trên hệ thống Job Connect.
+
+            .dashboard-welcome-actions
+              if user && user.role === 'admin'
+                a.dashboard-primary-button(href="/admin")
+                  span ⚙️
+                  | Trung tâm quản trị
+              else
+                a.dashboard-primary-button(href="/jobs/my-jobs")
+                  span 💼
+                  | Tin tuyển dụng của tôi
+
+                a.dashboard-secondary-button(href="/applications/job/6b1fa176eb771d9a4ef0bd28")
+                  span 📄
+                  | Hồ sơ ứng tuyển
+
+          .dashboard-welcome-visual
+            .dashboard-visual-circle
+              span 📊
+            .dashboard-visual-caption
+              strong Job Connect
+              small Recruitment Dashboard
+
+        if error
+          .dashboard-error= error
+
+        section.dashboard-section
+          .dashboard-section-heading
+            div
+              span.dashboard-section-label PERFORMANCE OVERVIEW
+              h2 Thống kê hoạt động
+              p Các chỉ số tổng quan về tình hình tuyển dụng hiện tại.
+
+            .dashboard-live-label
+              span.dashboard-live-dot
+              | Tổng quan hệ thống
+
+          .dashboard-stats-grid
+
+            article.dashboard-stat-card.stat-total-jobs
+              .dashboard-stat-top
+                .dashboard-stat-icon 💼
+                span.dashboard-stat-tag Tuyển dụng
+              p.dashboard-stat-label Tổng tin tuyển dụng
+              h3.dashboard-stat-number= stats.totalJobs || 0
+              small Tin tuyển dụng
+
+            article.dashboard-stat-card.stat-total-applications
+              .dashboard-stat-top
+                .dashboard-stat-icon 📄
+                span.dashboard-stat-tag Hồ sơ
+              p.dashboard-stat-label Tổng hồ sơ ứng tuyển
+              h3.dashboard-stat-number= stats.totalApplications || 0
+              small Hồ sơ ứng tuyển đã gửi
+
+            article.dashboard-stat-card.stat-pending
+              .dashboard-stat-top
+                .dashboard-stat-icon ⏳
+                span.dashboard-stat-tag Đang xử lý
+              p.dashboard-stat-label Hồ sơ chờ xét duyệt
+              h3.dashboard-stat-number= stats.pendingApplications || 0
+              small Hồ sơ cần được xem xét
+
+            article.dashboard-stat-card.stat-accepted
+              .dashboard-stat-top
+                .dashboard-stat-icon ✓
+                span.dashboard-stat-tag Thành công
+              p.dashboard-stat-label Hồ sơ được chấp nhận
+              h3.dashboard-stat-number= stats.acceptedApplications || 0
+              small Hồ sơ đã được chấp nhận
+
+            article.dashboard-stat-card.stat-rejected
+              .dashboard-stat-top
+                .dashboard-stat-icon ✕
+                span.dashboard-stat-tag Đã từ chối
+              p.dashboard-stat-label Hồ sơ bị từ chối
+              h3.dashboard-stat-number= stats.rejectedApplications || 0
+              small Hồ sơ không được lựa chọn
+
+            article.dashboard-stat-card.stat-interviews
+              .dashboard-stat-top
+                .dashboard-stat-icon 📅
+                span.dashboard-stat-tag Lịch hẹn
+              p.dashboard-stat-label Lịch phỏng vấn sắp tới
+              h3.dashboard-stat-number= stats.upcomingInterviews || 0
+              small Lịch phỏng vấn đang chờ diễn ra
+
+        section.dashboard-quick-section
+          .dashboard-quick-heading
+            span.dashboard-section-label QUICK ACCESS
+            h2 Truy cập nhanh
+            if user && user.role === 'admin'
+              p Quản lý và theo dõi hoạt động toàn hệ thống.
+            else
+              p Tiếp tục công việc tuyển dụng của bạn.
+
+          .dashboard-quick-grid
+            if user && user.role === 'admin'
+              a.dashboard-quick-card(href="/admin")
+                .dashboard-quick-icon ⚙️
+                .dashboard-quick-content
+                  h3 Trung tâm quản trị
+                  p Quản lý người dùng và hệ thống
+                span.dashboard-quick-arrow →
+
+              a.dashboard-quick-card(href="/admin/users")
+                .dashboard-quick-icon 👥
+                .dashboard-quick-content
+                  h3 Người dùng
+                  p Quản lý tài khoản hệ thống
+                span.dashboard-quick-arrow →
+
+              a.dashboard-quick-card(href="/admin/jobs")
+                .dashboard-quick-icon 💼
+                .dashboard-quick-content
+                  h3 Tin tuyển dụng
+                  p Quản lý tin trên hệ thống
+                span.dashboard-quick-arrow →
+
+              a.dashboard-quick-card(href="/admin/categories")
+                .dashboard-quick-icon 📁
+                .dashboard-quick-content
+                  h3 Danh mục
+                  p Quản lý ngành nghề
+                span.dashboard-quick-arrow →
+
+            else
+              a.dashboard-quick-card(href="/jobs/my-jobs")
+                .dashboard-quick-icon 💼
+                .dashboard-quick-content
+                  h3 Tin tuyển dụng của tôi
+                  p Xem và quản lý các tin đã tạo
+                span.dashboard-quick-arrow →
+
+              a.dashboard-quick-card(href="/jobs")
+                .dashboard-quick-icon 🔎
+                .dashboard-quick-content
+                  h3 Việc làm
+                  p Xem danh sách tin tuyển dụng
+                span.dashboard-quick-arrow →
+
+              a.dashboard-quick-card(href="/interviews")
+                .dashboard-quick-icon 📅
+                .dashboard-quick-content
+                  h3 Lịch phỏng vấn
+                  p Theo dõi lịch hẹn phỏng vấn
+                span.dashboard-quick-arrow →
+
+              a.dashboard-quick-card(href="/notifications")
+                .dashboard-quick-icon 🔔
+                .dashboard-quick-content
+                  h3 Thông báo
+                  p Cập nhật hoạt động mới nhất
+                span.dashboard-quick-arrow →
+
+    footer.home-footer
+      .page-container.footer-content
+        a.home-logo.footer-logo(href="/")
+          span.logo-mark JC
+          span.logo-name Job Connect
+
+        .footer-bottom
+          span © 2026 Job Connect
+          span Kết nối cơ hội – Kiến tạo tương lai

@@ -1,0 +1,86 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+
+  body
+    header.navbar
+      a.logo(href="/") Job Connect
+      nav
+        a(href="/") Trang chủ
+        a(href="/jobs") Việc làm
+        a(href="/dashboard") Dashboard
+        a(href="/notifications") Thông báo
+        a(href="/interviews") Lịch phỏng vấn
+        a(href="/auth/logout") Đăng xuất
+
+    main.page-container
+      .dashboard-heading
+        span.dashboard-label QUẢN LÝ TUYỂN DỤNG
+        h1 Hồ sơ ứng tuyển
+        p Danh sách ứng viên đã gửi hồ sơ cho tin tuyển dụng.
+
+      if error
+        .alert.error= error
+
+      else if applications && applications.length
+        .application-list
+          each application in applications
+            article.application-card
+              .application-info
+                h3= application.candidateId && application.candidateId.fullName ? application.candidateId.fullName : 'Ứng viên'
+
+                p
+                  strong Email:
+                  |  #{application.candidateId && application.candidateId.email ? application.candidateId.email : 'Chưa có'}
+
+                p
+                  strong Ngày ứng tuyển:
+                  |  #{application.createdAt ? new Date(application.createdAt).toLocaleDateString('vi-VN') : 'Chưa cập nhật'}
+
+                p
+                  strong Trạng thái:
+                  if application.status === 'pending'
+                    span.status-pending Chờ xét duyệt
+                  else if application.status === 'accepted'
+                    span.status-accepted Đã chấp nhận
+                  else if application.status === 'rejected'
+                    span.status-rejected Đã từ chối
+                  else
+                    span= application.status
+
+                if application.status === 'pending'
+                  .application-actions
+                    form(method="POST" action="/applications/" + application._id + "/status")
+                      input(type="hidden" name="status" value="accepted")
+                      input(type="hidden" name="jobId" value=jobId)
+                      button.btn.btn-accept(type="submit") Chấp nhận
+
+                    form(method="POST" action="/applications/" + application._id + "/status")
+                      input(type="hidden" name="status" value="rejected")
+                      input(type="hidden" name="jobId" value=jobId)
+                      button.btn.btn-reject(type="submit") Từ chối
+
+                if application.status === 'accepted'
+                  .application-actions
+                    a.btn.btn-accept(
+                      href="/interviews/create?applicationId=" + application._id
+                    ) Tạo lịch phỏng vấn
+
+                if application.coverLetter
+                  .cover-letter
+                    strong Thư giới thiệu
+                    p= application.coverLetter
+
+                if application.cvUrl
+                  a.btn.btn-outline(href=application.cvUrl target="_blank" rel="noopener noreferrer") Xem CV
+
+      else
+        .empty-state
+          h2 Chưa có hồ sơ ứng tuyển
+          p Khi ứng viên gửi hồ sơ, thông tin sẽ xuất hiện tại đây.
+
+      a.back-link(href="/jobs") ← Quay lại việc làm
