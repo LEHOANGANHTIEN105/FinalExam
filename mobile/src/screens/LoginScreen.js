@@ -20,8 +20,11 @@ export default function LoginScreen({ navigation, onLogin }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  
   const handleLogin = async () => {
-    if (!email.trim() || !password) {
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!normalizedEmail || !password) {
       setError('Vui lòng nhập email và mật khẩu.');
       return;
     }
@@ -30,10 +33,18 @@ export default function LoginScreen({ navigation, onLogin }) {
       setLoading(true);
       setError('');
 
+      console.log('===== LOGIN DEBUG =====');
+      console.log('Email:', normalizedEmail);
+      console.log('Password length:', password.length);
+      console.log('API URL:', api.defaults.baseURL);
+
       const response = await api.post('/auth/login', {
-        email: email.trim().toLowerCase(),
-        password,
+        email: normalizedEmail,
+        password: password,
       });
+
+      console.log('HTTP Status:', response.status);
+      console.log('Login success:', response.data.success);
 
       const { token, user } = response.data;
 
@@ -42,8 +53,21 @@ export default function LoginScreen({ navigation, onLogin }) {
         return;
       }
 
+      console.log('Login role:', user.role);
+      console.log('===== USER OBJECT DEBUG =====');
+      console.log('User keys:', Object.keys(user));
+      console.log('user.id:', user.id);
+      console.log('user._id:', user._id);
+      console.log('user.fullName:', user.fullName);
+      console.log('User object:', JSON.stringify(user, null, 2));
+
       await onLogin(token, user);
     } catch (err) {
+      console.log('===== LOGIN ERROR =====');
+      console.log('HTTP Status:', err.response?.status);
+      console.log('Server message:', err.response?.data?.message);
+      console.log('Request URL:', err.config?.url);
+
       setError(
         err.response?.data?.message ||
         'Không thể kết nối máy chủ. Vui lòng thử lại.'
@@ -52,6 +76,7 @@ export default function LoginScreen({ navigation, onLogin }) {
       setLoading(false);
     }
   };
+
 
   return (
     <KeyboardAvoidingView
@@ -103,6 +128,9 @@ export default function LoginScreen({ navigation, onLogin }) {
             value={password}
             onChangeText={setPassword}
             secureTextEntry
+            autoCapitalize="none"
+            autoCorrect={false}
+            spellCheck={false}
           />
 
           {error ? (

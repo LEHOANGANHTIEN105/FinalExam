@@ -47,18 +47,32 @@ export default function RecruiterJobsScreen({ navigation }) {
     try {
       const response = await api.get('/jobs/my-jobs');
 
-      if (response.data.success) {
-        setJobs(response.data.data || []);
+      console.log('===== RECRUITER JOBS DEBUG =====');
+      console.log('HTTP Status:', response.status);
+      console.log('Success:', response.data?.success);
+      console.log('Count:', response.data?.count);
+      console.log('Data is array:', Array.isArray(response.data?.data));
+      console.log('Jobs:', JSON.stringify(response.data?.data, null, 2));
+
+      if (response.data?.success) {
+        setJobs(
+          Array.isArray(response.data.data)
+            ? response.data.data
+            : []
+        );
+      } else {
+        console.log('API không trả về success: true');
+        setJobs([]);
       }
     } catch (error) {
-      console.log(
-        'Lỗi tải tin tuyển dụng:',
-        error.response?.data?.message || error.message
-      );
+      console.log('===== RECRUITER JOBS ERROR =====');
+      console.log('HTTP Status:', error.response?.status);
+      console.log('Message:', error.response?.data?.message || error.message);
 
       Alert.alert(
         'Lỗi',
-        error.response?.data?.message || 'Không thể tải danh sách tin tuyển dụng.'
+        error.response?.data?.message ||
+        'Không thể tải danh sách tin tuyển dụng.'
       );
     } finally {
       setLoading(false);

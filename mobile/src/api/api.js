@@ -1,7 +1,7 @@
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store';
 
-const API_URL = 'https://fiber-prediction-showing-perth.trycloudflare.com/api';
+const API_URL = 'https://job-connect-backend-p8pc.onrender.com/api';
 
 const api = axios.create({
   baseURL: API_URL,

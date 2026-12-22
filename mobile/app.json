@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Job Connect",
+    "slug": "job-connect",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "jobconnect",
+    "android": {
+      "package": "com.lehoanganhtien.jobconnect",
+      "versionCode": 1
+    },
+    "extra": {
+      "eas": {
+        "projectId": "a800bf93-a37c-486a-b3d0-7627c4954bbf"
+      }
+    }
+  }
+}
