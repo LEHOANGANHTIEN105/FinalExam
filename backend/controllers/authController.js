@@ -145,3 +145,56 @@ exports.getMe = async (req, res) => {
     }
   });
 };
+
+// Cập nhật thông tin tài khoản hiện tại
+exports.updateMe = async (req, res) => {
+  try {
+    const { phone } = req.body;
+
+    // Kiểm tra dữ liệu gửi lên
+    if (typeof phone !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: 'Số điện thoại không hợp lệ'
+      });
+    }
+
+    const normalizedPhone = phone.trim();
+
+    // Cho phép để trống nếu người dùng muốn xóa số điện thoại
+    if (
+      normalizedPhone.length > 20 ||
+      (normalizedPhone !== '' &&
+        !/^[0-9+\s().-]{8,20}$/.test(normalizedPhone))
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Số điện thoại không đúng định dạng'
+      });
+    }
+
+    // Chỉ cập nhật tài khoản đang đăng nhập
+    req.user.phone = normalizedPhone;
+    await req.user.save();
+
+    return res.json({
+      success: true,
+      message: 'Cập nhật số điện thoại thành công',
+      user: {
+        id: req.user._id,
+        fullName: req.user.fullName,
+        email: req.user.email,
+        phone: req.user.phone,
+        avatar: req.user.avatar,
+        role: req.user.role
+      }
+    });
+  } catch (error) {
+    console.error('UPDATE PROFILE ERROR:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Không thể cập nhật thông tin tài khoản'
+    });
+  }
+};
