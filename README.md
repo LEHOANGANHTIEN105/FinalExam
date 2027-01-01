@@ -1,277 +1,244 @@
-# JOB CONNECT – Hệ thống kết nối tuyển dụng
+# JOB CONNECT – HỆ THỐNG KẾT NỐI TUYỂN DỤNG
 
-> Dự án học phần NodeJS và Lập trình di động. Website và ứng dụng Android sử dụng chung Backend REST API.
-
-## 1. Thông tin sinh viên
+## 1. Thông tin đề tài
 
 | Nội dung | Thông tin |
 |---|---|
-| Họ và tên | LÊ HOÀNG ANH TIÊN |
+| Tên đề tài | Job Connect – Hệ thống kết nối tuyển dụng |
+| Sinh viên thực hiện | LÊ HOÀNG ANH TIÊN |
 | Lớp | CĐ - CNTT18A |
 | MSSV | CDCNTT18A26 |
-| Tên dự án | Job Connect – Hệ thống kết nối tuyển dụng |
+| Trường | Trường Cao Đẳng Kỹ Thuật Công Nghệ Nha Trang |
+| Công nghệ chính | Node.js, Express, MongoDB, Pug, React Native, Expo |
 
-## 2. Giới thiệu dự án
+## 2. Giới thiệu
 
-Job Connect hỗ trợ kết nối ứng viên với nhà tuyển dụng. Người dùng có thể tìm kiếm tin tuyển dụng, gửi hồ sơ ứng tuyển và theo dõi tiến trình. Nhà tuyển dụng quản lý tin đăng, hồ sơ ứng viên và lịch phỏng vấn. Quản trị viên quản lý danh mục và dữ liệu hệ thống.
-
-### Công nghệ sử dụng
-
-- **Backend:** Node.js, Express.js, MongoDB, Mongoose, JWT, bcrypt.
-- **Website:** Pug, CSS, JavaScript.
-- **Android:** React Native, Expo.
-- **Kiểm thử API:** Postman.
-- **Quản lý mã nguồn:** Git và GitHub.
+Job Connect là hệ thống hỗ trợ kết nối ứng viên và nhà tuyển dụng. Hệ thống gồm website, ứng dụng Android và REST API dùng chung. Người dùng được phân quyền theo ba vai trò: `candidate`, `recruiter` và `admin`.
 
 ## 3. Chức năng chính
 
-### Website
-- Đăng ký, đăng nhập và đăng xuất.
-- Dashboard tổng quan theo vai trò.
-- Xem, tìm kiếm và lọc tin tuyển dụng.
-- Nhà tuyển dụng tạo, cập nhật và xóa tin của mình.
-- Quản lý đơn ứng tuyển và trạng thái xử lý.
-- Quản lý lịch phỏng vấn.
-- Quản trị danh mục và dữ liệu theo quyền Admin.
+### Ứng viên (candidate)
+- Đăng ký, đăng nhập và xem/cập nhật thông tin cá nhân.
+- Xem danh sách việc làm đã được đăng công khai và xem chi tiết.
+- Gửi hồ sơ ứng tuyển, theo dõi trạng thái và rút hồ sơ khi đủ điều kiện.
+- Xem lịch phỏng vấn và xác nhận lịch.
+- Xem, đánh dấu đã đọc và xóa thông báo.
 
-### Ứng dụng Android
-- Đăng nhập và đăng ký tài khoản.
-- Xem danh sách, tìm kiếm và xem chi tiết công việc.
-- Gửi đơn ứng tuyển.
-- Theo dõi trạng thái ứng tuyển.
-- Xem lịch phỏng vấn và thông báo.
-- Quản lý thông tin cá nhân.
-- Lưu thông tin xác thực an toàn trên thiết bị.
+### Nhà tuyển dụng (recruiter)
+- Đăng nhập và quản lý thông tin tài khoản.
+- Tạo, xem, cập nhật và xóa tin tuyển dụng của mình.
+- Theo dõi hồ sơ ứng tuyển vào tin tuyển dụng của mình.
+- Cập nhật trạng thái hồ sơ.
+- Tạo lịch phỏng vấn, theo dõi lịch và cập nhật trạng thái phỏng vấn.
+- Xem thống kê hoạt động tuyển dụng.
 
-### Backend/API
-- REST API dùng chung cho Website và Android.
-- Xác thực JWT và phân quyền Candidate, Recruiter, Admin.
-- Mã hóa mật khẩu bằng bcrypt.
-- CRUD dữ liệu, tìm kiếm, lọc và thống kê.
-- Kiểm tra dữ liệu đầu vào và quyền sở hữu tài nguyên.
+### Quản trị viên (admin)
+- Xem tổng quan hệ thống.
+- Quản lý trạng thái tài khoản người dùng.
+- Xem và quản lý tin tuyển dụng.
+- Xem danh mục và quản lý danh mục thông qua API danh mục.
+- Theo dõi số liệu tổng quan.
 
-## 4. Sơ đồ hệ thống
+## 4. Kiến trúc hệ thống
 
-![Sơ đồ kiến trúc hệ thống](docs/images/system-architecture.png)
-
-```text
-┌──────────────────────┐       ┌──────────────────────┐
-│   Website (Pug/JS)   │       │ Android (Expo/RN)    │
-└──────────┬───────────┘       └──────────┬───────────┘
-           │                              │
-           └──────────────┬───────────────┘
-                          │ HTTPS / REST API (JSON)
-                 ┌────────▼─────────┐
-                 │ Node.js + Express│
-                 │ Auth / Business  │
-                 │ Logic / Validate │
-                 └────────┬─────────┘
-                          │ Mongoose
-                 ┌────────▼─────────┐
-                 │     MongoDB      │
-                 └──────────────────┘
+```mermaid
+flowchart TD
+    C[Ứng viên] --> W[Website Pug]
+    R[Nhà tuyển dụng] --> W
+    A[Quản trị viên] --> W
+    M[Ứng dụng Android - Expo / React Native] --> API[REST API - Express]
+    W --> API
+    API --> AUTH[JWT Authentication & Role Authorization]
+    AUTH --> DB[(MongoDB Atlas)]
+    API --> DB
+    API --> HOST[Render - Backend Hosting]
+    W --> WHOST[Render - Website Hosting]
 ```
 
-## 5. Cấu trúc thư mục
+Website và ứng dụng Android gọi REST API dùng chung. Backend xử lý nghiệp vụ, xác thực JWT, phân quyền và truy xuất dữ liệu MongoDB.
+
+## 5. Công nghệ sử dụng
+
+| Thành phần | Công nghệ |
+|---|---|
+| Backend | Node.js, Express 5, Mongoose, JWT, bcryptjs |
+| Website | Express, Pug, Axios, express-session |
+| Mobile | React Native, Expo, React Navigation, Axios, Expo SecureStore |
+| Cơ sở dữ liệu | MongoDB Atlas |
+| Triển khai | Render |
+| Kiểm thử API | Postman |
+
+## 6. Cấu trúc thư mục
 
 ```text
 FinalExam/
-├── backend/                 # Node.js + Express API
-├── website/                 # Website Pug/CSS/JavaScript
-├── mobile/                  # Expo React Native
-├── postman/
-│   └── Job-Connect.postman_collection.json
-├── docs/
-│   └── images/              # Ảnh minh chứng và sơ đồ
-├── DOC.md                   # Phân tích, thiết kế DB và API Contract
-└── README.md                # Hướng dẫn và thông tin nộp bài
+├── backend/       # REST API, model, controller, middleware, routes
+├── website/       # Website sử dụng Express và Pug
+├── mobile/        # Ứng dụng Android sử dụng Expo/React Native
+├── docs/          # Tài liệu dự án và ảnh minh họa
+├── postman/       # Postman Collection
+├── README.md
+└── DOC.md
 ```
 
-## 6. Cài đặt và chạy dự án
+## 7. Yêu cầu môi trường
 
-### 6.1. Yêu cầu
-
-- Node.js phiên bản LTS.
+- Node.js 20 trở lên (website khai báo `engines.node >=20`).
 - npm.
-- MongoDB local hoặc MongoDB Atlas.
-- Git.
-- Expo Go hoặc Android Studio (để chạy ứng dụng Android).
-- Postman (để kiểm thử API).
+- MongoDB Atlas hoặc MongoDB tương thích.
+- Expo Go/thiết bị Android hoặc Android Emulator để chạy ứng dụng mobile.
+- Postman để kiểm thử REST API.
 
-### 6.2. Chạy Backend
+## 8. Cài đặt và chạy dự án
 
-Mở Terminal tại thư mục dự án:
+### 8.1. Backend
 
-```bash
-cd backend
+Mở PowerShell tại thư mục dự án:
+
+```powershell
+cd D:\FinalExam\backend
 npm install
 ```
 
-Tạo file `.env` trong thư mục `backend` dựa trên `.env.example`, sau đó cập nhật cấu hình phù hợp:
+Tạo file `.env` trong thư mục `backend` theo cấu hình môi trường của dự án:
 
 ```env
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/job_connect
-JWT_SECRET=replace_with_a_long_random_secret
+MONGO_URI=<MONGODB_CONNECTION_STRING>
+JWT_SECRET=<LONG_RANDOM_SECRET>
 JWT_EXPIRES_IN=7d
 ```
 
-Không đưa file `.env` hoặc secret thật lên GitHub.
+Thay các giá trị placeholder bằng cấu hình riêng của bạn. Không commit `.env`, URI cơ sở dữ liệu hoặc JWT secret lên GitHub.
 
-Chạy môi trường phát triển:
+Chạy backend:
 
-```bash
+```powershell
 npm run dev
 ```
 
-Hoặc nếu dự án không khai báo script `dev`:
+Hoặc:
 
-```bash
+```powershell
 npm start
 ```
 
-Kiểm tra API:
+Kiểm tra API local: `http://localhost:5000/api/health`.
 
-```text
-http://localhost:5000/api/health
-```
+### 8.2. Website
 
-### 6.3. Chạy Website
+Mở một cửa sổ PowerShell khác:
 
-Mở terminal khác:
-
-```bash
-cd website
+```powershell
+cd D:\FinalExam\website
 npm install
 ```
 
-Tạo/cập nhật file cấu hình môi trường theo hướng dẫn của website, ví dụ:
+Website cần được cấu hình URL API backend theo cấu hình hiện có trong mã nguồn/deployment. Khi chạy local, API backend thường là `http://localhost:5000/api`; khi triển khai, website đang sử dụng backend Render ở mục 9.
 
-```env
-API_BASE_URL=http://localhost:5000/api
-```
+Chạy website:
 
-Chạy website bằng script đã khai báo trong `website/package.json`, ví dụ:
-
-```bash
+```powershell
 npm run dev
 ```
 
-Nếu dự án dùng script `start`, chạy `npm start`. Mở địa chỉ local được terminal hiển thị.
+Hoặc:
 
-### 6.4. Chạy Android (Expo)
+```powershell
+npm start
+```
 
-Mở terminal khác:
+Mặc định website của dự án được kiểm tra tại `http://localhost:3000` trong môi trường local. Nếu cổng được cấu hình khác trong `.env` hoặc `app.js`, hãy dùng cổng đã cấu hình.
 
-```bash
-cd mobile
+### 8.3. Mobile (Expo)
+
+Mở PowerShell khác:
+
+```powershell
+cd D:\FinalExam\mobile
 npm install
 npx expo start
 ```
 
-Cập nhật địa chỉ API trong file cấu hình của ứng dụng:
-- Android Emulator: thường dùng `http://10.0.2.2:5000/api`.
-- Điện thoại thật: dùng địa chỉ LAN của máy tính, ví dụ `http://192.168.1.10:5000/api`, khi cả hai thiết bị cùng mạng Wi-Fi.
-- Bản phát hành: dùng URL HTTPS của Backend đã triển khai.
+Dùng Expo Go/thiết bị Android hoặc Android Emulator để mở ứng dụng. Kiểm tra cấu hình API trong mã nguồn mobile trước khi chạy; môi trường local trên điện thoại thật không thể dùng `localhost` để trỏ về máy tính. Khi chạy bản đã triển khai, ứng dụng sử dụng backend URL được cấu hình trong dự án.
 
-Không dùng `localhost` làm địa chỉ API trên điện thoại thật vì `localhost` trỏ về chính điện thoại.
+## 9. Liên kết triển khai
 
-### 6.5. Kiểm thử API bằng Postman
-
-1. Mở Postman → Import.
-2. Chọn `postman/Job-Connect.postman_collection.json`.
-3. Đặt biến `baseUrl` theo URL Backend.
-4. Đăng ký/đăng nhập để lấy JWT và cập nhật biến `token`.
-5. Thay các ID mẫu bằng ID thật trả về từ API.
-6. Chạy các request và kiểm tra cả trường hợp thành công, lỗi xác thực và lỗi phân quyền.
-
-## 7. Liên kết triển khai
-
-> Thay các nội dung trong ngoặc vuông bằng URL thật sau khi triển khai. Không để nguyên placeholder khi nộp bài.
-
-| Thành phần | Liên kết |
+| Thành phần | Địa chỉ |
 |---|---|
-| GitHub Repository | [Dán link GitHub tại đây](https://github.com/) |
-| Website | `[Dán URL Website đã deploy]` |
-| Backend API | `[Dán URL Backend đã deploy]` |
-| API Health Check | `[Backend URL]/api/health` |
-| Postman Collection | `postman/Job-Connect.postman_collection.json` |
-| Tải APK Android | `[Dán link tải APK đã build và upload]` |
+| Website | https://job-connect-website.onrender.com |
+| Backend API | https://job-connect-backend-p8pc.onrender.com |
+| API Health | https://job-connect-backend-p8pc.onrender.com/api/health |
+| API Base URL | https://job-connect-backend-p8pc.onrender.com/api |
+| GitHub | https://github.com/LEHOANGANHTIEN105/FinalExam |
+| EAS Android Build | https://expo.dev/accounts/anhtien_105/projects/job-connect/builds/9a720e1a-5f5f-4337-9199-d9bf30b00c98 |
 
-### Free hosting cho Backend Node.js
+**Lưu ý APK:** liên kết EAS ở trên là trang build. Mở trang build để kiểm tra trạng thái và tải artifact APK nếu artifact còn được lưu trữ; đây không phải liên kết tải APK trực tiếp.
 
-Có thể triển khai Backend Express trên **Render**: https://render.com/
+**Hosting miễn phí:** backend và website được triển khai trên Render. Gói miễn phí, chính sách ngủ dịch vụ và giới hạn của nhà cung cấp có thể thay đổi theo thời gian.
 
-Các bước tổng quát:
-1. Đẩy mã nguồn Backend lên GitHub.
-2. Tạo Web Service mới trên Render và kết nối repository.
-3. Chọn đúng thư mục gốc (Root Directory) là `backend` nếu Backend nằm trong thư mục con.
-4. Build Command: `npm install`.
-5. Start Command: `npm start` (điều chỉnh theo script thực tế).
-6. Thêm các Environment Variables như `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`.
-7. Deploy và kiểm tra endpoint `/api/health`.
+## 10. Tài khoản demo
 
-**Lưu ý:** Gói miễn phí và chính sách hosting có thể thay đổi; dịch vụ miễn phí có thể ngủ khi không hoạt động, khởi động lại chậm hoặc có giới hạn tài nguyên. Kiểm tra điều kiện hiện hành của nhà cung cấp trước khi demo. Dùng MongoDB Atlas hoặc MongoDB được host riêng cho môi trường triển khai; không dùng địa chỉ MongoDB local trên hosting.
+Tài khoản mẫu được dùng trong quá trình kiểm thử:
 
-## 8. APK Android
+| Vai trò | Tài khoản / tên hiển thị |
+|---|---|
+| Ứng viên | `anhient15@gmail.com` |
+| Nhà tuyển dụng | Nhà tuyển dụng mẫu |
+| Quản trị viên | Quản trị viên mẫu |
 
-- **File APK:** `mobile/build/JobConnect.apk` (đường dẫn minh họa; cập nhật theo vị trí file APK thực tế).
-- **Link tải APK:** `[Dán link tải APK sau khi build và upload]`.
+Mật khẩu không được ghi trong tài liệu công khai. Sử dụng mật khẩu demo do người quản lý dự án cung cấp riêng. Không đưa mật khẩu, token hoặc thông tin đăng nhập thật vào GitHub.
 
-Có thể tạo bản Android bằng EAS Build theo cấu hình Expo của dự án. Sau khi build thành công, tải file APK từ trang build và đưa lên nơi lưu trữ phù hợp; cập nhật đường dẫn ở trên. Không ghi link APK giả hoặc link build chưa hoàn tất.
+## 11. Ảnh minh họa
 
-## 9. Tài khoản trình diễn
+Các ảnh dưới đây được chụp từ website và ứng dụng Android Job Connect.
 
-Các tài khoản dưới đây là **dữ liệu giả lập minh họa**. Chỉ sử dụng khi đã tạo đúng các tài khoản này trong cơ sở dữ liệu demo. Không dùng mật khẩu thật hoặc tài khoản cá nhân.
+### 11.1. Giao diện website
 
-| Vai trò | Email demo | Mật khẩu demo |
-|---|---|---|
-| Candidate | `candidate.demo@example.com` | `DemoCandidate123!` |
-| Recruiter | `recruiter.demo@example.com` | `DemoRecruiter123!` |
-| Admin | `admin.demo@example.com` | `DemoAdmin123!` |
+#### 1. Danh sách việc làm
 
-**Lưu ý bảo mật:** Tạo các tài khoản demo riêng, chỉ chứa dữ liệu giả lập. Không bật đăng ký Admin công khai và không sử dụng các mật khẩu này cho tài khoản thật. Nếu chưa seed/tạo tài khoản, hãy thay bảng trên bằng tài khoản demo đã được chuẩn bị thực tế.
+![Danh sách việc làm](docs/images/website-jobs.png)
 
-## 10. Ảnh minh chứng
+#### 2. Dashboard ứng viên
 
-Lưu ảnh chụp màn hình vào `docs/images/` và cập nhật tên file nếu khác.
+![Dashboard ứng viên](docs/images/candidate-dashboard.png)
 
-| STT | Ảnh cần chụp | Tên file đề xuất |
-|---:|---|---|
-| 1 | Sơ đồ kiến trúc hệ thống | `system-architecture.png` |
-| 2 | Trang đăng nhập Website | `01-web-login.png` |
-| 3 | Dashboard Website | `02-web-dashboard.png` |
-| 4 | Danh sách tin tuyển dụng Website | `03-web-jobs.png` |
-| 5 | Quản lý đơn ứng tuyển Website | `04-web-applications.png` |
-| 6 | Trang chủ Android | `05-mobile-home.png` |
-| 7 | Chi tiết công việc Android | `06-mobile-job-detail.png` |
-| 8 | Màn hình ứng tuyển Android | `07-mobile-application.png` |
-| 9 | Lịch phỏng vấn Android | `08-mobile-interviews.png` |
-| 10 | Kết quả kiểm thử Postman | `09-postman-tests.png` |
+#### 3. Quản lý tin tuyển dụng
 
-Ví dụ chèn ảnh:
+![Quản lý tin tuyển dụng](docs/images/recruiter-dashboard.png)
 
-```markdown
-![Dashboard Website](docs/images/02-web-dashboard.png)
-```
+#### 4. Giao diện quản trị viên
 
-Chỉ đưa ảnh chụp từ ứng dụng đã chạy thực tế; không dùng ảnh minh họa thay cho ảnh minh chứng.
+![Giao diện quản trị viên](docs/images/admin-dashboard.png)
 
-## 11. Kiểm thử tích hợp
+#### 5. Quản lý lịch phỏng vấn
 
-- Đăng nhập cùng tài khoản trên Website và Android.
-- Tạo/cập nhật tin tuyển dụng trên Website và kiểm tra dữ liệu ở Android.
-- Ứng tuyển trên Android và kiểm tra đơn ở Website.
-- Kiểm tra token hết hạn hoặc không hợp lệ.
-- Kiểm tra Candidate không thể truy cập dữ liệu của Candidate khác.
-- Kiểm tra Recruiter không thể sửa tin hoặc xử lý đơn không thuộc quyền quản lý.
-- Kiểm tra trạng thái mạng lỗi và dữ liệu rỗng.
+![Quản lý lịch phỏng vấn](docs/images/interview-management.png)
 
-## 12. Tài liệu liên quan
+### 11.2. Giao diện ứng dụng Android
 
-- [`DOC.md`](DOC.md): phân tích bài toán, thiết kế MongoDB, API Contract và quy trình kiểm thử.
-- [`Postman Collection`](postman/Job-Connect.postman_collection.json): bộ request API có thể import vào Postman.
+#### 6. Trang chủ ứng viên
+
+![Trang chủ Android](docs/images/mobile-home.jpg)
+
+#### 7. Lịch phỏng vấn
+
+![Lịch phỏng vấn Android](docs/images/mobile-interviews.jpg)
+
+#### 8. Hồ sơ cá nhân
+
+![Hồ sơ cá nhân Android](docs/images/mobile-profile.jpg)
+
+## 12. Kiểm thử API bằng Postman
+
+1. Mở Postman.
+2. Chọn **Import** và chọn `postman/Job-Connect.postman_collection.json`.
+3. Mở collection, cập nhật biến `baseUrl` nếu muốn kiểm thử local.
+4. Gọi `Auth > Login` bằng tài khoản demo được cấp. Script trong collection tự lưu JWT vào biến `token` khi phản hồi có trường `token`.
+5. Với endpoint cần đăng nhập, collection gửi `Authorization: Bearer {{token}}`.
+6. Thực hiện các request theo thứ tự nghiệp vụ: đăng nhập → danh mục/việc làm → ứng tuyển → phỏng vấn → thông báo.
+7. Thay các biến ID bằng ID thực tế nếu script chưa tự lưu được.
+
+Chi tiết database và API Contract nằm trong [DOC.md](DOC.md).
 
 ---
-
-**Job Connect – Kết nối cơ hội, phát triển tương lai.**
